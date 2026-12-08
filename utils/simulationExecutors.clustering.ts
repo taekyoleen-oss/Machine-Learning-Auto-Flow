@@ -64,6 +64,9 @@ export async function executeTrainClusteringModel(
             } else if (portName === "test_data_out") {
               inputData = dataSourceModule.outputData.test;
             }
+          } else if (dataSourceModule.outputData.type === "ClusteringDataOutput") {
+            // 앞 단계 Clustering Data 결과(예: K-Means 군집 열이 붙은 표)를 그대로 입력으로 쓴다
+            inputData = dataSourceModule.outputData.clusteredData;
           }
 
           if (!inputData)
@@ -84,7 +87,7 @@ export async function executeTrainClusteringModel(
               )
               .map((c) => c.name);
             if (numericColumns.length === 0) {
-              throw new Error("No numeric columns found in the data.");
+              throw new Error("입력 데이터에 숫자 열이 없습니다. 문자 열은 Encode Categorical로 숫자로 바꾼 뒤 연결하세요.");
             }
             feature_columns = numericColumns;
             module.parameters.feature_columns = numericColumns;
@@ -103,7 +106,7 @@ export async function executeTrainClusteringModel(
               )
               .map((c) => c.name);
             if (numericColumns.length === 0) {
-              throw new Error("No numeric columns found in the data.");
+              throw new Error("입력 데이터에 숫자 열이 없습니다. 문자 열은 Encode Categorical로 숫자로 바꾼 뒤 연결하세요.");
             }
             ordered_feature_columns = numericColumns;
             module.parameters.feature_columns = numericColumns;
@@ -145,9 +148,7 @@ export async function executeTrainClusteringModel(
                 // 값이 null이나 undefined인 경우 처리
                 if (value === null || value === undefined) {
                   throw new Error(
-                    `Invalid value in column '${col}' at row ${
-                      rowIndex + 1
-                    }: null or undefined value found. Please handle missing values first.`
+                    `'${col}' 열 ${rowIndex + 1}행에 빈 값이 있습니다. 앞 단계에 Handle Missing Values 모듈을 넣어 결측치를 처리하세요.`
                   );
                 }
 
@@ -185,17 +186,13 @@ export async function executeTrainClusteringModel(
                     trimmed.toLowerCase() === "nan"
                   ) {
                     throw new Error(
-                      `Invalid value in column '${col}' at row ${
-                        rowIndex + 1
-                      }: empty string or null value found. Please handle missing values first.`
+                      `'${col}' 열 ${rowIndex + 1}행에 빈 값이 있습니다. 앞 단계에 Handle Missing Values 모듈을 넣어 결측치를 처리하세요.`
                     );
                   }
                   const parsed = parseFloat(trimmed);
                   if (isNaN(parsed)) {
                     throw new Error(
-                      `Invalid value in column '${col}' at row ${
-                        rowIndex + 1
-                      }: cannot convert string "${trimmed}" to number`
+                      `'${col}' 열 ${rowIndex + 1}행의 값 "${trimmed}"은(는) 숫자가 아닙니다. 이 열을 특징에서 빼거나 Encode Categorical로 숫자로 바꾸세요.`
                     );
                   }
                   value = parsed;
@@ -224,9 +221,15 @@ export async function executeTrainClusteringModel(
                   ? modelSourceModule.outputData.parameters
                   : modelSourceModule.parameters;
 
+              const nClusters = Number(modelParams.n_clusters) || 3;
+              if (nClusters > X.length) {
+                throw new Error(
+                  `군집 수(n_clusters=${nClusters})가 데이터 행 수(${X.length})보다 많습니다. K-Means 모듈의 군집 수를 ${X.length} 이하로 줄이세요.`
+                );
+              }
               const fitResult = await fitKMeansPython(
                 X,
-                modelParams.n_clusters || 3,
+                nClusters,
                 modelParams.init || "k-means++",
                 modelParams.n_init || 10,
                 modelParams.max_iter || 300,
@@ -252,9 +255,16 @@ export async function executeTrainClusteringModel(
                   ? modelSourceModule.outputData.parameters
                   : modelSourceModule.parameters;
 
+              const nComponents = Number(modelParams.n_components) || 2;
+              const maxComponents = Math.min(X.length, ordered_feature_columns.length);
+              if (nComponents > maxComponents) {
+                throw new Error(
+                  `주성분 수(n_components=${nComponents})는 특징 열 수(${ordered_feature_columns.length})와 행 수(${X.length}) 중 작은 값(${maxComponents}) 이하여야 합니다. PCA 모듈의 주성분 수를 줄이거나 Train Clustering Model에서 특징 열을 더 선택하세요.`
+                );
+              }
               const fitResult = await fitPCAPython(
                 X,
-                modelParams.n_components || 2,
+                nComponents,
                 ordered_feature_columns,
                 60000
               );
@@ -368,6 +378,9 @@ export async function executeClusteringData(
             } else if (portName === "test_data_out") {
               inputData = dataSourceModule.outputData.test;
             }
+          } else if (dataSourceModule.outputData.type === "ClusteringDataOutput") {
+            // 앞 단계 Clustering Data 결과(예: K-Means 군집 열이 붙은 표)를 그대로 입력으로 쓴다
+            inputData = dataSourceModule.outputData.clusteredData;
           }
 
           if (!inputData)
@@ -402,9 +415,7 @@ export async function executeClusteringData(
                 // 값이 null이나 undefined인 경우 처리
                 if (value === null || value === undefined) {
                   throw new Error(
-                    `Invalid value in column '${col}' at row ${
-                      rowIndex + 1
-                    }: null or undefined value found. Please handle missing values first.`
+                    `'${col}' 열 ${rowIndex + 1}행에 빈 값이 있습니다. 앞 단계에 Handle Missing Values 모듈을 넣어 결측치를 처리하세요.`
                   );
                 }
 
@@ -442,17 +453,13 @@ export async function executeClusteringData(
                     trimmed.toLowerCase() === "nan"
                   ) {
                     throw new Error(
-                      `Invalid value in column '${col}' at row ${
-                        rowIndex + 1
-                      }: empty string or null value found. Please handle missing values first.`
+                      `'${col}' 열 ${rowIndex + 1}행에 빈 값이 있습니다. 앞 단계에 Handle Missing Values 모듈을 넣어 결측치를 처리하세요.`
                     );
                   }
                   const parsed = parseFloat(trimmed);
                   if (isNaN(parsed)) {
                     throw new Error(
-                      `Invalid value in column '${col}' at row ${
-                        rowIndex + 1
-                      }: cannot convert string "${trimmed}" to number`
+                      `'${col}' 열 ${rowIndex + 1}행의 값 "${trimmed}"은(는) 숫자가 아닙니다. 이 열을 특징에서 빼거나 Encode Categorical로 숫자로 바꾸세요.`
                     );
                   }
                   value = parsed;
@@ -522,7 +529,7 @@ export async function executeClusteringData(
                 { length: n_components },
                 (_, i) => ({
                   name: `PC${i + 1}`,
-                  type: "number",
+                  type: "float64", // 앱 전역 dtype 규칙 → 하류 수치형 판정(startsWith "float")에 잡힌다
                 })
               );
 

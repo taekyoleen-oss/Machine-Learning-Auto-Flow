@@ -545,6 +545,8 @@ const getConnectedDataSourceHelper = (
     return fromPortName === "train_data_out"
       ? sourceModule.outputData.train
       : sourceModule.outputData.test;
+  } else if (sourceModule.outputData.type === "ClusteringDataOutput") {
+    return sourceModule.outputData.clusteredData; // 군집 할당·PCA 변환 결과 표
   }
   return undefined;
 };

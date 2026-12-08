@@ -2,50 +2,90 @@
   "Linear_Reg in Boston.ins": {
     "inputData": "Boston House",
     "description": "이 모델은 보스톤의 집의 위치 및 방수 등을 이용하여 가격을 예측하는 모델로써 회귀 모형인 선형회귀를 사용하여 분석",
-    "tags": ["회귀", "선형회귀", "주택가격"],
-    "modelOrTask": "선형회귀 (회귀)"
+    "tags": [
+      "회귀",
+      "선형회귀",
+      "주택가격"
+    ],
+    "modelOrTask": "선형회귀 (회귀)",
+    "category": "Regression"
   },
   "Linear Regression.ins": {
-    "inputData": "데이터 소스",
-    "description": "선형 회귀 모델을 사용한 예측 분석",
-    "tags": ["회귀", "선형회귀"],
-    "modelOrTask": "선형회귀 (회귀)"
+    "inputData": "Examples_in_Load/insurance_claims.csv (시카고 FAIR plan 47개 구역)",
+    "description": "인종 비율·화재·도난·주택 연령·소득으로 involact(100가구당 강제 보험 가입 건수)를 예측하는 선형회귀 예제(결측치 처리·스케일링·모델 분석보고서 포함)",
+    "tags": [
+      "회귀",
+      "선형회귀"
+    ],
+    "modelOrTask": "선형회귀 (회귀)",
+    "category": "Regression",
+    "dataFile": "Examples_in_Load/insurance_claims.csv"
   },
   "Logistic Regression.ins": {
-    "inputData": "데이터 소스",
-    "description": "로지스틱 회귀 모델을 사용한 분류 분석",
-    "tags": ["분류", "로지스틱회귀"],
-    "modelOrTask": "로지스틱회귀 (분류)"
+    "inputData": "Examples_in_Load/wholesale_customers.csv (도매 고객 440명)",
+    "description": "품목별 연간 구매액 6개로 고객 Channel(1=호텔·식당·카페, 2=소매)을 분류하는 로지스틱 회귀 예제(표준화·층화 분할 포함)",
+    "tags": [
+      "분류",
+      "로지스틱회귀"
+    ],
+    "modelOrTask": "로지스틱회귀 (분류)",
+    "category": "Classification",
+    "dataFile": "Examples_in_Load/wholesale_customers.csv"
   },
   "Decision Tree.ins": {
     "inputData": "데이터 소스",
     "description": "의사결정 트리를 사용한 분류 또는 회귀 분석",
-    "tags": ["분류", "회귀", "의사결정나무"],
+    "tags": [
+      "분류",
+      "회귀",
+      "의사결정나무"
+    ],
     "modelOrTask": "의사결정나무 (분류/회귀)"
   },
   "K Means.ins": {
-    "inputData": "데이터 소스",
-    "description": "K-Means 클러스터링을 사용한 비지도 학습 분석",
-    "tags": ["군집", "비지도학습", "K-Means"],
-    "modelOrTask": "K-Means (군집)"
+    "inputData": "Examples_in_Load/iris.csv (붓꽃 150행, 수치 4열)",
+    "description": "붓꽃 데이터를 분할·결측 처리·MinMax 스케일링한 뒤 K-Means(3군집)로 학습하고, 테스트 데이터에 군집을 할당하는 비지도 학습 예제",
+    "tags": [
+      "군집",
+      "비지도학습",
+      "K-Means"
+    ],
+    "modelOrTask": "K-Means (군집, n_clusters=3)",
+    "category": "Cluster",
+    "dataFile": "Examples_in_Load/iris.csv"
   },
   "KMeans-Insurance.ins": {
     "inputData": "보험 고객 데이터 (연간보험료, 누적청구금액, 유지기간, 건강지수)",
     "description": "보험 고객 데이터를 K-Means로 군집화하는 파이프라인 (상관분석·스케일링 포함)",
-    "tags": ["군집", "비지도학습", "K-Means", "보험"],
+    "tags": [
+      "군집",
+      "비지도학습",
+      "K-Means",
+      "보험"
+    ],
     "category": "Cluster",
     "modelOrTask": "K-Means (군집)"
   },
   "Stat Model.ins": {
-    "inputData": "데이터 소스",
-    "description": "통계 모델을 사용한 분석",
-    "tags": ["통계", "분석"],
-    "modelOrTask": "통계 모델"
+    "inputData": "Examples_in_Load/insurance_claims.csv (시카고 FAIR plan 47개 구역)",
+    "description": "statsmodels OLS로 involact를 설명하는 계수·p값을 보고, 도난 건수(theft)의 과대산포(Poisson 적합성)를 점검하는 통계 모델 예제",
+    "tags": [
+      "통계",
+      "분석"
+    ],
+    "modelOrTask": "OLS 회귀 + 과대산포 점검",
+    "category": "Regression",
+    "dataFile": "Examples_in_Load/insurance_claims.csv"
   },
   "Book_Automobile_LinearRegression.ins": {
     "inputData": "verify/datasets/imports-85-hdrs.csv (UCI Automobile)",
     "description": "[Azure ML 책 Ch5] 자동차 특성으로 가격 예측 — 선형회귀. 수치형 10개 특성, train 0.75, seed 42.",
-    "tags": ["회귀", "선형회귀", "Azure ML 책", "Ch5"],
+    "tags": [
+      "회귀",
+      "선형회귀",
+      "Azure ML 책",
+      "Ch5"
+    ],
     "dataFile": "verify/datasets/imports-85-hdrs.csv",
     "expectedOutput": "R²≈0.7561, RMSE≈5129.9",
     "modelOrTask": "선형회귀 (회귀)"
@@ -53,7 +93,12 @@
   "Book_AdultIncome_DecisionTree.ins": {
     "inputData": "verify/datasets/adult.csv (UCI Adult Census Income)",
     "description": "[Azure ML 책 Ch3] 인구통계로 소득(>50K) 분류 — 의사결정나무(max_depth=8). 책의 Boosted Decision Tree 대체.",
-    "tags": ["분류", "의사결정나무", "Azure ML 책", "Ch3"],
+    "tags": [
+      "분류",
+      "의사결정나무",
+      "Azure ML 책",
+      "Ch3"
+    ],
     "dataFile": "verify/datasets/adult.csv",
     "expectedOutput": "Accuracy≈0.8322",
     "modelOrTask": "의사결정나무 (분류, max_depth=8)"
@@ -61,7 +106,12 @@
   "Book_Wholesale_KMeans.ins": {
     "inputData": "verify/datasets/wholesale_customers.csv (UCI Wholesale customers)",
     "description": "[Azure ML 책 Ch6] 도매고객 세분화 — K-Means(centroid 4). 책과 동일 군집 수.",
-    "tags": ["군집", "K-Means", "Azure ML 책", "Ch6"],
+    "tags": [
+      "군집",
+      "K-Means",
+      "Azure ML 책",
+      "Ch6"
+    ],
     "dataFile": "verify/datasets/wholesale_customers.csv",
     "expectedOutput": "4개 군집 (277 / 95 / 58 / 10)",
     "modelOrTask": "K-Means (군집, n_clusters=4)"
@@ -69,9 +119,29 @@
   "Book_BikeSharing_DemandForecast.ins": {
     "inputData": "Examples_in_Load/bike_sharing_hourly.csv (UCI Bike Sharing, 시간별 17,379행)",
     "description": "[Elston 책 / 제9부 28장] 자전거 대여 시간별 수요예측 — 랜덤 포레스트 회귀. 수치형 11개 특성(hr·temp 등), train 0.7, seed 42. 잔차진단·교차검증의 종합 사례.",
-    "tags": ["회귀", "랜덤포레스트", "수요예측", "Elston 책", "시계열"],
+    "tags": [
+      "회귀",
+      "랜덤포레스트",
+      "수요예측",
+      "Elston 책",
+      "시계열"
+    ],
     "dataFile": "Examples_in_Load/bike_sharing_hourly.csv",
     "expectedOutput": "R²≈0.9422, RMSE≈42.72, MAE≈25.82 (test n=5214)",
     "modelOrTask": "랜덤 포레스트 (회귀, n_estimators=40, max_depth=16)"
+  },
+  "PCA_Iris_Biplot.ins": {
+    "inputData": "Examples_in_Load/iris.csv (붓꽃 150행, 수치 4열)",
+    "description": "표준화한 붓꽃 데이터를 K-Means(3군집)로 나누고 같은 데이터에 주성분 분석(PCA 2개)을 적용. 「PCA 학습」 결과 보기에서 PC1·PC2 가중치 막대, 군집 색으로 칠한 PC1 vs PC2 산점도, 변수 방향 화살표를 함께 확인",
+    "tags": [
+      "차원축소",
+      "PCA",
+      "군집",
+      "K-Means",
+      "바이플롯"
+    ],
+    "category": "Cluster",
+    "dataFile": "Examples_in_Load/iris.csv",
+    "modelOrTask": "PCA (주성분 2개) + K-Means (군집 3개)"
   }
 }

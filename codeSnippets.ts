@@ -549,8 +549,9 @@ def feature_engineer(df: pd.DataFrame, operations):
             period = float(op.get('period', 24) or 24)
             if col in df_fe.columns and period:
                 ang = 2.0 * np.pi * df_fe[col].astype(float) / period
-                df_fe[f'{col}_sin'] = np.sin(ang)
-                df_fe[f'{col}_cos'] = np.cos(ang)
+                # 12자리 반올림: 수학적으로 같은 각(예: 1시·11시)의 값이 실행 환경마다 마지막 자리에서 달라지지 않게 한다
+                df_fe[f'{col}_sin'] = np.round(np.sin(ang), 12)
+                df_fe[f'{col}_cos'] = np.round(np.cos(ang), 12)
                 print(f"  cyclical: {col} (period={period}) -> {col}_sin, {col}_cos")
         elif t == 'interaction':
             cols = op.get('columns', []) or []
