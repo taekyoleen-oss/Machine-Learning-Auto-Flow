@@ -3,6 +3,7 @@ import { ModuleType } from "../types";
 import { MODULE_DESCRIPTIONS } from "../moduleDescriptions";
 import { getConnectableModules } from "../utils/moduleConnectivity";
 import { XCircleIcon } from "./icons";
+import { useBackButtonClose } from "../hooks/useBackButtonClose";
 
 // 포트 호환성으로 계산한 '연결 가능한 주요 모듈'(기초 분석 제외) 문자열. 없으면 null.
 function connectableBody(moduleType: ModuleType): string | null {
@@ -24,6 +25,7 @@ export const ModuleDescriptionModal: React.FC<ModuleDescriptionModalProps> = ({
   moduleType,
   onClose,
 }) => {
+  useBackButtonClose(!!moduleType, onClose);
   if (!moduleType) return null;
   const desc = MODULE_DESCRIPTIONS[moduleType];
 

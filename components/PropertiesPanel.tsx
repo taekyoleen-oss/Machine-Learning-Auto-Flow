@@ -1066,13 +1066,13 @@ const renderParameters = (
               onClick={() => handleSelectAll(true)}
               className="px-2 py-1 text-xs bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-md font-semibold text-gray-900 dark:text-white"
             >
-              Select All
+              모두 선택
             </button>
             <button
               onClick={() => handleSelectAll(false)}
               className="px-2 py-1 text-xs bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-md font-semibold text-gray-900 dark:text-white"
             >
-              Deselect All
+              모두 취소
             </button>
           </div>
           <div className="space-y-2 pr-2">
@@ -1953,13 +1953,13 @@ const renderParameters = (
                   onClick={() => handleSelectAllTests(true)}
                   className="px-2 py-1 text-xs bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-md font-semibold text-gray-900 dark:text-white"
                 >
-                  Select All
+                  모두 선택
                 </button>
                 <button
                   onClick={() => handleSelectAllTests(false)}
                   className="px-2 py-1 text-xs bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-md font-semibold text-gray-900 dark:text-white"
                 >
-                  Deselect All
+                  모두 취소
                 </button>
               </div>
             </div>
@@ -2063,13 +2063,13 @@ const renderParameters = (
                   onClick={handleSelectAll}
                   className="px-2 py-1 text-xs bg-blue-600 hover:bg-blue-700 text-white rounded transition-colors"
                 >
-                  Select All
+                  모두 선택
                 </button>
                 <button
                   onClick={handleDeselectAll}
                   className="px-2 py-1 text-xs bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-700 text-gray-900 dark:text-white rounded transition-colors"
                 >
-                  Deselect All
+                  모두 취소
                 </button>
               </div>
             </div>
@@ -2172,13 +2172,13 @@ const renderParameters = (
                   onClick={handleSelectAll}
                   className="px-2 py-1 text-xs bg-blue-600 hover:bg-blue-700 text-white rounded transition-colors"
                 >
-                  Select All
+                  모두 선택
                 </button>
                 <button
                   onClick={handleDeselectAll}
                   className="px-2 py-1 text-xs bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-700 text-gray-900 dark:text-white rounded transition-colors"
                 >
-                  Deselect All
+                  모두 취소
                 </button>
               </div>
             </div>
@@ -2342,13 +2342,13 @@ const renderParameters = (
                 onClick={() => handleSelectAll(true)}
                 className="px-2 py-1 text-xs bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-md font-semibold text-gray-900 dark:text-white"
               >
-                Select All
+                모두 선택
               </button>
               <button
                 onClick={() => handleSelectAll(false)}
                 className="px-2 py-1 text-xs bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-md font-semibold text-gray-900 dark:text-white"
               >
-                Deselect All
+                모두 취소
               </button>
             </div>
             <div className="space-y-2 max-h-60 overflow-y-auto panel-scrollbar pr-2">
@@ -2483,7 +2483,7 @@ const renderParameters = (
                   onParamChange("ordinal_mapping", e.target.value)
                 }
                 placeholder={'{\n  "column_name": ["low", "medium", "high"]\n}'}
-                className="w-full h-24 p-2 font-mono text-xs bg-gray-700 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full h-24 p-2 font-mono text-xs bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
               <p className="text-xs text-gray-500 mt-1">
                 Define the order of categories for each column. Unmapped columns
@@ -2590,13 +2590,13 @@ const renderParameters = (
                   onClick={() => handleSelectAll(true)}
                   className="px-2 py-1 text-xs bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-md font-semibold text-gray-900 dark:text-white"
                 >
-                  Select All Numeric
+                  수치형 모두 선택
                 </button>
                 <button
                   onClick={() => handleSelectAll(false)}
                   className="px-2 py-1 text-xs bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-md font-semibold text-gray-900 dark:text-white"
                 >
-                  Deselect All
+                  모두 취소
                 </button>
               </div>
               <div className="space-y-2 pr-2">
@@ -2901,7 +2901,7 @@ const renderParameters = (
                     onChange={(e) =>
                       handleTransformChange(col.name, e.target.value)
                     }
-                    className="w-full bg-gray-700 border border-gray-600 rounded px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    className="w-full bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white rounded px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500"
                   >
                     <option value="None">None</option>
                     <option value="Log">Log</option>
@@ -3521,13 +3521,13 @@ const renderParameters = (
                   onClick={() => handleSweepSelectAll(true)}
                   className="px-2 py-1 text-xs bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-md font-semibold text-gray-900 dark:text-white"
                 >
-                  Select All
+                  모두 선택
                 </button>
                 <button
                   onClick={() => handleSweepSelectAll(false)}
                   className="px-2 py-1 text-xs bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-md font-semibold text-gray-900 dark:text-white"
                 >
-                  Deselect All
+                  모두 취소
                 </button>
               </div>
             </div>
@@ -3635,13 +3635,13 @@ const renderParameters = (
                   onClick={() => handleSelectAllFeatures(true)}
                   className="px-2 py-1 text-xs bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-md font-semibold text-gray-900 dark:text-white"
                 >
-                  Select All
+                  모두 선택
                 </button>
                 <button
                   onClick={() => handleSelectAllFeatures(false)}
                   className="px-2 py-1 text-xs bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-md font-semibold text-gray-900 dark:text-white"
                 >
-                  Deselect All
+                  모두 취소
                 </button>
               </div>
             </div>
@@ -3798,15 +3798,15 @@ const renderParameters = (
               <div className="flex gap-2">
                 <button
                   onClick={() => handleSelectAllFeatures(true)}
-                  className="px-2 py-1 text-xs bg-gray-700 hover:bg-gray-600 rounded-md font-semibold"
+                  className="px-2 py-1 text-xs bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-md font-semibold text-gray-900 dark:text-white"
                 >
-                  Select All
+                  모두 선택
                 </button>
                 <button
                   onClick={() => handleSelectAllFeatures(false)}
-                  className="px-2 py-1 text-xs bg-gray-700 hover:bg-gray-600 rounded-md font-semibold"
+                  className="px-2 py-1 text-xs bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-md font-semibold text-gray-900 dark:text-white"
                 >
-                  Deselect All
+                  모두 취소
                 </button>
               </div>
             </div>
@@ -4580,13 +4580,13 @@ const renderParameters = (
                   onClick={() => handleSelectAllFeatures(true)}
                   className="px-2 py-1 text-xs bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-md font-semibold text-gray-900 dark:text-white"
                 >
-                  Select All
+                  모두 선택
                 </button>
                 <button
                   onClick={() => handleSelectAllFeatures(false)}
                   className="px-2 py-1 text-xs bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-md font-semibold text-gray-900 dark:text-white"
                 >
-                  Deselect All
+                  모두 취소
                 </button>
               </div>
             </div>
@@ -4745,7 +4745,7 @@ const DataStatsSummary: React.FC<{ data: DataPreview; title?: string }> = ({
               .reduce((a, b) => a + b, 0) / values.length
           );
           return (
-            <div key={col.name} className="bg-gray-800 p-2 rounded">
+            <div key={col.name} className="bg-gray-100 dark:bg-gray-800 p-2 rounded">
               <p className="font-semibold text-sm truncate">{col.name}</p>
               <div className="grid grid-cols-2 gap-x-2 text-xs">
                 <StatRow label="Mean" value={mean.toFixed(2)} />
