@@ -141,8 +141,8 @@
       "type": "ModelAnalysisReport",
       "name": "모델 분석보고서",
       "parameters": {
-        "title": "시카고 보험 강제가입 비율 선형회귀 분석보고서",
-        "extra_info": "데이터: 시카고 47개 우편구역의 FAIR plan 자료(insurance_claims.csv). 목표: involact(100가구당 강제 가입 건수)를 인종 비율·화재·도난·주택 연령·소득으로 예측. 모델: 선형회귀(결측치 처리·MinMax 스케일링 포함). EvaluateModel 출력이 report_in_eval에 연결되어 있다.",
+        "title": "시카고 FAIR 플랜 가입(involact) 선형회귀 분석보고서",
+        "extra_info": "데이터: 시카고 47개 우편구역의 FAIR plan 자료(insurance_claims.csv). 목표: involact(100가구당 FAIR 플랜 신규·갱신 건수 — 일반 보험에 들지 못한 주택이 드는 보험)를 인종 비율·화재·도난·노후 주택(1939년 이전 건축) 비율·소득으로 예측. 모델: 선형회귀(결측치 처리·MinMax 스케일링 포함). EvaluateModel 출력이 report_in_eval에 연결되어 있다.",
         "extra_pdf_text": "",
         "extra_pdf_name": "",
         "use_web_research": true

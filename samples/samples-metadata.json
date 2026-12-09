@@ -1,7 +1,7 @@
 {
   "Linear_Reg in Boston.ins": {
     "inputData": "Boston House",
-    "description": "이 모델은 보스톤의 집의 위치 및 방수 등을 이용하여 가격을 예측하는 모델로써 회귀 모형인 선형회귀를 사용하여 분석",
+    "description": "보스턴 주택 506행의 방 수(RM)·범죄율·하위계층 비율 등 13개 특성으로 집값(CMEDV)을 예측하는 선형회귀 예제(기술통계·상관·VIF·그래프 점검과 모델 분석보고서 포함)",
     "tags": [
       "회귀",
       "선형회귀",
@@ -12,7 +12,7 @@
   },
   "Linear Regression.ins": {
     "inputData": "Examples_in_Load/insurance_claims.csv (시카고 FAIR plan 47개 구역)",
-    "description": "인종 비율·화재·도난·주택 연령·소득으로 involact(100가구당 강제 보험 가입 건수)를 예측하는 선형회귀 예제(결측치 처리·스케일링·모델 분석보고서 포함)",
+    "description": "인종 비율·화재·도난·노후 주택(1939년 이전 건축) 비율·소득으로 involact(100가구당 FAIR 플랜 신규·갱신 건수 — 일반 보험에 들지 못한 주택이 드는 보험)를 예측하는 선형회귀 예제(결측치 처리·스케일링·모델 분석보고서 포함)",
     "tags": [
       "회귀",
       "선형회귀"
@@ -33,17 +33,17 @@
     "dataFile": "Examples_in_Load/wholesale_customers.csv"
   },
   "Decision Tree.ins": {
-    "inputData": "데이터 소스",
-    "description": "의사결정 트리를 사용한 분류 또는 회귀 분석",
+    "inputData": "glass0.csv (유리 시료 213행, 굴절률·성분 수치 9열, 예제에 내장)",
+    "description": "굴절률(x1)과 유리 성분 8개(x2~x9)로 유리 종류(y, 0/1)를 분류하는 의사결정나무 예제(결측치 처리·MinMax 스케일링·75% 분할 포함)",
     "tags": [
       "분류",
-      "회귀",
       "의사결정나무"
     ],
-    "modelOrTask": "의사결정나무 (분류/회귀)"
+    "modelOrTask": "의사결정나무 (분류)",
+    "category": "Classification"
   },
   "K Means.ins": {
-    "inputData": "Examples_in_Load/iris.csv (붓꽃 150행, 수치 4열)",
+    "inputData": "Examples_in_Load/iris.csv (붓꽃 143행, 수치 4열)",
     "description": "붓꽃 데이터를 분할·결측 처리·MinMax 스케일링한 뒤 K-Means(3군집)로 학습하고, 테스트 데이터에 군집을 할당하는 비지도 학습 예제",
     "tags": [
       "군집",
@@ -68,7 +68,7 @@
   },
   "Stat Model.ins": {
     "inputData": "Examples_in_Load/insurance_claims.csv (시카고 FAIR plan 47개 구역)",
-    "description": "statsmodels OLS로 involact를 설명하는 계수·p값을 보고, 도난 건수(theft)의 과대산포(Poisson 적합성)를 점검하는 통계 모델 예제",
+    "description": "statsmodels OLS로 involact를 설명하는 계수·p값을 보고, 인구 1,000명당 도난 건수(theft)의 과대산포(Poisson 적합성)를 점검하는 통계 모델 예제",
     "tags": [
       "통계",
       "분석"
@@ -118,7 +118,7 @@
   },
   "Book_BikeSharing_DemandForecast.ins": {
     "inputData": "Examples_in_Load/bike_sharing_hourly.csv (UCI Bike Sharing, 시간별 17,379행)",
-    "description": "[Elston 책 / 제9부 28장] 자전거 대여 시간별 수요예측 — 랜덤 포레스트 회귀. 수치형 11개 특성(hr·temp 등), train 0.7, seed 42. 잔차진단·교차검증의 종합 사례.",
+    "description": "[Elston 책 사례 · 앱 책자 제9부 28장] 자전거 대여 시간별 수요예측 — 랜덤 포레스트 회귀. 수치형 11개 특성(hr·temp 등), train 0.7, seed 42. 평가 결과에서 잔차 진단까지 확인하는 사례.",
     "tags": [
       "회귀",
       "랜덤포레스트",
@@ -131,7 +131,7 @@
     "modelOrTask": "랜덤 포레스트 (회귀, n_estimators=40, max_depth=16)"
   },
   "PCA_Iris_Biplot.ins": {
-    "inputData": "Examples_in_Load/iris.csv (붓꽃 150행, 수치 4열)",
+    "inputData": "Examples_in_Load/iris.csv (붓꽃 143행, 수치 4열)",
     "description": "표준화한 붓꽃 데이터를 K-Means(3군집)로 나누고 같은 데이터에 주성분 분석(PCA 2개)을 적용. 「PCA 학습」 결과 보기에서 PC1·PC2 가중치 막대, 군집 색으로 칠한 PC1 vs PC2 산점도, 변수 방향 화살표를 함께 확인",
     "tags": [
       "차원축소",
