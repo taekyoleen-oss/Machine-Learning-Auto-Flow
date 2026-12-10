@@ -792,10 +792,10 @@ export const MODULE_DESCRIPTIONS: Partial<
     beginner:
       "사고 건수·청구 건수 같은 '횟수' 라벨을 포아송 회귀로 분석해도 되는지 점검하는 블록입니다. 포아송 모델은 '평균 = 분산'을 가정하는데, 실제 건수 데이터는 분산이 평균보다 훨씬 큰 경우(과대산포)가 많습니다. 과대산포 정도에 따라 Poisson·Quasi-Poisson·음이항(Negative Binomial) 중 알맞은 모델을 추천해 줍니다.",
     analysisMethod:
-      "선택한 특성으로 포아송 회귀를 적합한 뒤 피어슨 잔차로 산포 지수 φ = Σ(피어슨 잔차²) / (n − 특성 수 − 1)를 계산합니다(statsmodels). φ < 1.2면 Poisson, 1.2 ≤ φ < 2면 Quasi-Poisson, φ ≥ 2면 Negative Binomial을 추천하고, 포아송·음이항 모델의 AIC 비교와 Cameron–Trivedi 보조 회귀 검정(p < 0.05면 과대산포가 유의)을 함께 보여 줍니다.",
+      "선택한 특성으로 포아송 회귀를 적합한 뒤 피어슨 잔차로 산포 지수 φ = Σ(피어슨 잔차²) / (n − 특성 수 − 1)를 계산합니다(statsmodels). φ < 1.2면 Poisson, 1.2 ≤ φ < 2면 Quasi-Poisson, φ ≥ 2면 Negative Binomial을 추천하고, 포아송·음이항 모델의 AIC 비교와 Cameron–Trivedi 보조 회귀 검정을 함께 보여 줍니다. 이 검정은 ((y − μ)² − y) / μ를 포아송 예측 평균 μ에 상수항 없이 회귀해 계수 α가 0보다 큰지 단측으로 봅니다(NB2 형태, 단측 p < 0.05면 과대산포가 유의).",
     role: "건수(카운트) 라벨의 과대산포를 진단해 Poisson·Quasi-Poisson·Negative Binomial 중 알맞은 회귀 모델을 추천합니다.",
     input: "DataFrame 1개 — 특성 열(feature_columns)과 건수 라벨 열(label_column).",
-    output: "산포 지수 φ와 추천 모델, Poisson·음이항 AIC 비교, Cameron–Trivedi 검정(계수·p값).",
+    output: "산포 지수 φ와 추천 모델, Poisson·음이항 AIC 비교, Cameron–Trivedi 검정(α·단측 p값).",
     whenToUse: "0 이상의 정수 라벨(사고·청구 건수 등)을 회귀하기 전에 포아송 모델을 써도 되는지 점검할 때.",
     connections: "LoadData/전처리 → DiversionChecker(data_in). 추천 결과에 따라 Poisson/QuasiPoisson/NegativeBinomial 모델을 고릅니다.",
     commonErrors: "특성 열과 라벨 열을 고르지 않으면 실행이 멈춥니다. 라벨은 0 이상의 정수(건수)여야 하고, 숫자가 아닌 값은 0으로 바뀌어 계산되므로 문자 열은 먼저 인코딩하세요.",

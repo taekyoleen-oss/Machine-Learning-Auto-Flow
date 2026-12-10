@@ -8464,7 +8464,7 @@ Please analyze this dataset comprehensively and design an optimal pipeline.
               cursor: isDraggingControlPanel.current ? "grabbing" : "grab",
               pointerEvents: "auto",
             }}
-            className="bg-white/90 dark:bg-gray-900/80 backdrop-blur-md rounded-full px-3 py-1.5 flex items-center gap-3 shadow-2xl z-[100] border border-gray-300 dark:border-gray-700 select-none transition-none active:scale-95"
+            className="bg-white/90 dark:bg-gray-900/80 backdrop-blur-md rounded-full px-3 py-1.5 flex items-center gap-3 shadow-2xl z-[15] border border-gray-300 dark:border-gray-700 select-none transition-none active:scale-95"
           >
             <div className="flex items-center gap-1">
               <button

@@ -2763,8 +2763,8 @@ export async function fitCountRegressionStatsmodels(
     // statsmodels 패키지 로드
     await withTimeout(
       py.loadPackage(["statsmodels"]),
-      60000,
-      "statsmodels 패키지 설치 타임아웃 (60초 초과)"
+      PYODIDE_PACKAGES_TIMEOUT_MS,
+      `statsmodels 패키지 설치 타임아웃 (${PYODIDE_PACKAGES_TIMEOUT_MS / 1000}초 초과)`
     );
 
     py.globals.set("js_X", X);
@@ -2913,8 +2913,8 @@ export async function runStatsModel(
     // statsmodels 패키지 로드
     await withTimeout(
       py.loadPackage(["statsmodels"]),
-      60000,
-      "statsmodels 패키지 설치 타임아웃 (60초 초과)"
+      PYODIDE_PACKAGES_TIMEOUT_MS,
+      `statsmodels 패키지 설치 타임아웃 (${PYODIDE_PACKAGES_TIMEOUT_MS / 1000}초 초과)`
     );
 
     py.globals.set("js_X", X);
@@ -2954,6 +2954,14 @@ def fit_count_regression_statsmodels(df, distribution_type, feature_columns, lab
         elif distribution_type == 'NegativeBinomial':
             model = sm.NegativeBinomial(y, X, loglike_method='nb2')
             results = model.fit(maxiter=max_iter, disp=disp)
+            # bfgs가 수렴하지 못하면(특징 척도 차이가 큰 경우 등) newton으로 다시 적합
+            if not results.mle_retvals.get('converged', True) or not np.isfinite(results.llf):
+                try:
+                    alt = model.fit(method='newton', maxiter=max_iter, disp=disp)
+                    if alt.mle_retvals.get('converged', False) and np.isfinite(alt.llf):
+                        results = alt
+                except Exception:
+                    pass
         elif distribution_type == 'QuasiPoisson':
             model = sm.GLM(y, X, family=sm.families.Poisson())
             results = model.fit(maxiter=max_iter)
@@ -3329,8 +3337,8 @@ export async function runDiversionChecker(
     // statsmodels 패키지 로드
     await withTimeout(
       py.loadPackage(["statsmodels"]),
-      60000,
-      "statsmodels 패키지 설치 타임아웃 (60초 초과)"
+      PYODIDE_PACKAGES_TIMEOUT_MS,
+      `statsmodels 패키지 설치 타임아웃 (${PYODIDE_PACKAGES_TIMEOUT_MS / 1000}초 초과)`
     );
 
     // 데이터를 Python에 전달
@@ -3354,6 +3362,7 @@ import json
 import pandas as pd
 import numpy as np
 import statsmodels.api as sm
+from scipy import stats
 
 # fit_count_regression_statsmodels 함수 정의
 def fit_count_regression_statsmodels(df, distribution_type, feature_columns, label_column, max_iter=100, disp=1.0):
@@ -3379,6 +3388,14 @@ def fit_count_regression_statsmodels(df, distribution_type, feature_columns, lab
         elif distribution_type == 'NegativeBinomial':
             model = sm.NegativeBinomial(y, X, loglike_method='nb2')
             results = model.fit(maxiter=max_iter, disp=disp)
+            # bfgs가 수렴하지 못하면(특징 척도 차이가 큰 경우 등) newton으로 다시 적합
+            if not results.mle_retvals.get('converged', True) or not np.isfinite(results.llf):
+                try:
+                    alt = model.fit(method='newton', maxiter=max_iter, disp=disp)
+                    if alt.mle_retvals.get('converged', False) and np.isfinite(alt.llf):
+                        results = alt
+                except Exception:
+                    pass
         elif distribution_type == 'QuasiPoisson':
             model = sm.GLM(y, X, family=sm.families.Poisson())
             results = model.fit(maxiter=max_iter)
@@ -3492,19 +3509,11 @@ def dispersion_checker(df, feature_columns, label_column, max_iter=100):
     y = df[label_column].copy()
     mask = ~(df[feature_columns].isnull().any(axis=1) | y.isnull())
     y = y[mask]
-    # PoissonResults에서 mu는 fittedvalues 속성을 사용
-    if hasattr(poisson_results, 'fittedvalues'):
-        mu = poisson_results.fittedvalues
-    elif hasattr(poisson_results, 'mu'):
-        mu = poisson_results.mu
-    else:
-        # 예측값을 사용
-        X = df[feature_columns].copy()
-        X = X[mask]
-        X = sm.add_constant(X, prepend=True)
-        mu = poisson_results.predict(X)
-    pearson_resid = (y - mu) / np.sqrt(mu)
-    phi = np.sum(pearson_resid**2) / (len(y) - len(feature_columns) - 1)
+    # 이산 PoissonResults의 fittedvalues는 선형예측값(log μ)이므로 평균 μ는 predict()로 구한다
+    mu = np.asarray(poisson_results.predict(), dtype=float)
+    yv = np.asarray(y, dtype=float)
+    pearson_resid = (yv - mu) / np.sqrt(mu)
+    phi = np.sum(pearson_resid**2) / (len(yv) - len(feature_columns) - 1)
     
     print(f"Dispersion φ = {phi:.6f}")
     
@@ -3530,6 +3539,8 @@ def dispersion_checker(df, feature_columns, label_column, max_iter=100):
         df, 'NegativeBinomial', feature_columns, label_column, max_iter, 1.0
     )
     nb_aic = nb_result['metrics'].get('AIC', None)
+    if nb_aic is not None and not np.isfinite(nb_aic):
+        nb_aic = None
     print(f"Negative Binomial AIC: {nb_aic:.6f}" if nb_aic else "Negative Binomial AIC: N/A")
     
     aic_comparison = None
@@ -3542,26 +3553,22 @@ def dispersion_checker(df, feature_columns, label_column, max_iter=100):
     
     # 5. Cameron–Trivedi test
     print("\\n5. Cameron–Trivedi test (최종 확인):")
-    # mu는 이미 위에서 계산됨
-    X_test = df[feature_columns].copy()
-    X_test = X_test[mask]
-    X_test = sm.add_constant(X_test, prepend=True)
-    
-    test_stat = (y - mu)**2 - y
-    ct_model = sm.OLS(test_stat, X_test)
-    ct_results = ct_model.fit()
-    
-    const_coef = ct_results.params.get('const', ct_results.params.iloc[0] if len(ct_results.params) > 0 else 0)
-    const_pvalue = ct_results.pvalues.get('const', ct_results.pvalues.iloc[0] if len(ct_results.pvalues) > 0 else 1.0)
-    
-    print(f"Cameron–Trivedi test 통계량 (상수항 계수): {const_coef:.6f}")
-    print(f"Cameron–Trivedi test p-value: {const_pvalue:.6f}")
-    
-    if const_pvalue < 0.05:
-        ct_conclusion = "과대산포가 통계적으로 유의함 (p < 0.05)"
+    # NB2 보조회귀: ((y-μ)² - y)/μ = α·μ + ε (상수항 없음), H0: α = 0 vs H1: α > 0 (과대산포)
+    aux = ((yv - mu)**2 - yv) / mu
+    ct_results = sm.OLS(aux, mu).fit()
+    ct_alpha = float(ct_results.params[0])
+    ct_stat = float(ct_results.tvalues[0])
+    ct_pvalue = float(stats.norm.sf(ct_stat))
+
+    print(f"Cameron–Trivedi test α (NB2 보조회귀 계수): {ct_alpha:.6f}")
+    print(f"Cameron–Trivedi test 검정 통계량: {ct_stat:.6f}")
+    print(f"Cameron–Trivedi test 단측 p-value: {ct_pvalue:.6f}")
+
+    if ct_pvalue < 0.05:
+        ct_conclusion = "과대산포가 통계적으로 유의함 (α > 0, 단측 p < 0.05)"
         print(f"결론: {ct_conclusion}")
     else:
-        ct_conclusion = "과대산포가 통계적으로 유의하지 않음 (p ≥ 0.05)"
+        ct_conclusion = "과대산포가 통계적으로 유의하지 않음 (단측 p ≥ 0.05)"
         print(f"결론: {ct_conclusion}")
     
     # 최종 추천
@@ -3577,8 +3584,8 @@ def dispersion_checker(df, feature_columns, label_column, max_iter=100):
         'poisson_aic': float(poisson_aic) if poisson_aic is not None else None,
         'negative_binomial_aic': float(nb_aic) if nb_aic is not None else None,
         'aic_comparison': aic_comparison,
-        'cameron_trivedi_coef': float(const_coef),
-        'cameron_trivedi_pvalue': float(const_pvalue),
+        'cameron_trivedi_coef': ct_alpha,
+        'cameron_trivedi_pvalue': ct_pvalue,
         'cameron_trivedi_conclusion': ct_conclusion,
         'methods_used': [
             '1. 포아송 모델 적합',
@@ -3593,8 +3600,8 @@ def dispersion_checker(df, feature_columns, label_column, max_iter=100):
             'recommendation': recommendation,
             'poisson_aic': float(poisson_aic) if poisson_aic is not None else None,
             'negative_binomial_aic': float(nb_aic) if nb_aic is not None else None,
-            'cameron_trivedi_coef': float(const_coef),
-            'cameron_trivedi_pvalue': float(const_pvalue),
+            'cameron_trivedi_coef': ct_alpha,
+            'cameron_trivedi_pvalue': ct_pvalue,
             'cameron_trivedi_conclusion': ct_conclusion
         }
     }
@@ -5867,8 +5874,8 @@ export async function predictWithStatsmodel(
     // statsmodels 패키지 로드
     await withTimeout(
       py.loadPackage(["statsmodels"]),
-      60000,
-      "statsmodels 패키지 설치 타임아웃 (60초 초과)"
+      PYODIDE_PACKAGES_TIMEOUT_MS,
+      `statsmodels 패키지 설치 타임아웃 (${PYODIDE_PACKAGES_TIMEOUT_MS / 1000}초 초과)`
     );
 
     // 데이터를 Python에 전달
@@ -6031,8 +6038,8 @@ export async function evaluateStatsPython(
     // statsmodels 패키지 로드
     await withTimeout(
       py.loadPackage(["statsmodels", "scipy"]),
-      60000,
-      "statsmodels 패키지 설치 타임아웃 (60초 초과)"
+      PYODIDE_PACKAGES_TIMEOUT_MS,
+      `statsmodels 패키지 설치 타임아웃 (${PYODIDE_PACKAGES_TIMEOUT_MS / 1000}초 초과)`
     );
 
     // 데이터를 Python에 전달
@@ -8487,8 +8494,8 @@ export async function dispersionCheckerPython(
 
     await withTimeout(
       py.loadPackage(["statsmodels", "pandas", "numpy"]),
-      60000,
-      "statsmodels 패키지 설치 타임아웃 (60초 초과)"
+      PYODIDE_PACKAGES_TIMEOUT_MS,
+      `statsmodels 패키지 설치 타임아웃 (${PYODIDE_PACKAGES_TIMEOUT_MS / 1000}초 초과)`
     );
 
     // data_analysis_modules.py 파일을 로드
