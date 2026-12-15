@@ -30,7 +30,7 @@ if (!supabaseUrl || !supabaseAnonKey) {
   process.exit(1);
 }
 
-const supabase = createClient(supabaseUrl, supabaseAnonKey);
+const supabase = createClient(supabaseUrl, supabaseAnonKey, { db: { schema: "flow" } });
 
 async function check() {
   const { data: rows, error } = await supabase

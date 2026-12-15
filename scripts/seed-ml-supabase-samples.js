@@ -51,7 +51,7 @@ if (!supabaseUrl || !supabaseAnonKey) {
   process.exit(1);
 }
 
-const supabase = createClient(supabaseUrl, supabaseAnonKey);
+const supabase = createClient(supabaseUrl, supabaseAnonKey, { db: { schema: "flow" } });
 const samplesDir = path.join(__dirname, "..", "samples");
 
 async function seed() {
